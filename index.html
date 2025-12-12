@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ショートカットキー学習ツール</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- =========================
+         アプリ上部バー（AppBar）
+    ========================== -->
+    <div id="appBar">
+        <button class="bar-btn" onclick="showScreen('homeScreen')">← ホーム</button>
+
+        <div class="app-title">ショートカットキー学習ツール</div>
+
+        <!-- 右側ボタンは削除（中央タイトルのみ）-->
+        <div class="bar-right"></div>
+    </div>
+
+    <!-- =========================
+         ホーム画面
+    ========================== -->
+    <div id="homeScreen" class="screen active">
+        <div class="menu">
+            <button class="menu-btn" onclick="showScreen('listScreen')">一覧を見る</button>
+            <button class="menu-btn" onclick="startQuiz()">クイズをする</button>
+        </div>
+    </div>
+
+    <!-- =========================
+         一覧画面
+    ========================== -->
+    <div id="listScreen" class="screen">
+        <input type="text" id="searchBox" placeholder="ショートカット名で検索" oninput="renderList()" />
+        <div id="shortcutList"></div>
+    </div>
+
+    <!-- =========================
+         クイズ画面
+    ========================== -->
+    <div id="quizScreen" class="screen">
+        <div id="quizContainer"></div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

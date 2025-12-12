@@ -1,0 +1,198 @@
+/* ============================================
+   全体デザイン（背景：韓国UI風グラデ）
+============================================ */
+body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #b2f4e4, #72d5c8);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================================
+   AppBar（タイトルバー）
+============================================ */
+#appBar {
+    width: 100%;
+    height: 65px;
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.bar-btn {
+    background: #e4fff9;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: #0a6d60;
+    box-shadow:
+        3px 3px 7px rgba(0,0,0,0.12),
+        -3px -3px 7px rgba(255,255,255,0.9);
+}
+
+.app-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0a6d60;
+}
+
+.bar-right {
+    width: 80px; /* ダミー（中央寄せのため） */
+}
+
+/* ============================================
+   画面切り替え共通
+============================================ */
+.screen {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 65px);
+    overflow-y: auto;
+    display: none;
+    padding-bottom: 60px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* ============================================
+   ホーム：ぷにぷにボタン
+============================================ */
+.menu {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.menu-btn {
+    width: 260px;
+    padding: 18px;
+    font-size: 20px;
+    border-radius: 22px;
+    border: none;
+    cursor: pointer;
+    background: #ffffffdd;
+    color: #0a6d60;
+    box-shadow:
+        6px 6px 16px rgba(0,0,0,0.12),
+        -6px -6px 16px rgba(255,255,255,0.9);
+    transition: 0.2s ease;
+}
+
+.menu-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* ============================================
+   一覧：カードレイアウト
+============================================ */
+#searchBox {
+    display: block;
+    width: 90%;
+    margin: 18px auto;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+}
+
+.category-title {
+    font-size: 22px;
+    margin: 30px 5% 10px;
+    color: #0a7568;
+    font-weight: bold;
+}
+
+.category-box {
+    width: 90%;
+    margin: 0 auto 20px;
+    background: #dff7f3;
+    padding: 15px;
+    border-radius: 16px;
+}
+
+.item-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.shortcut-item {
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.shortcut-item .key {
+    font-size: 20px;
+    color: #0a7568;
+    font-weight: bold;
+}
+
+.shortcut-item .desc {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* ============================================
+   クイズ画面：カード３枚構成
+============================================ */
+#quizContainer {
+    margin-top: 30px;
+    width: 85%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.quiz-card {
+    background: #ffffffdd;
+    padding: 28px;
+    margin-top: 20px;
+    border-radius: 22px;
+    text-align: center;
+
+    box-shadow:
+        6px 6px 15px rgba(0,0,0,0.12),
+        -4px -4px 12px rgba(255,255,255,0.9);
+
+    backdrop-filter: blur(6px);
+    transition: 0.2s ease;
+}
+
+.quiz-card:hover {
+    transform: translateY(-3px);
+}
+
+#quizQuestion {
+    font-size: 24px;
+    color: #0a7264;
+}
+
+#pressedKeys {
+    font-size: 28px;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #0a6459;
+}
+
+#quizResult {
+    font-size: 26px;
+    margin-top: 20px;
+    height: 38px;
+    color: #064f46;
+}
